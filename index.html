@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Sakshi - My Forever Love 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(-45deg, #ff6b9d, #c0392b, #e74c3c, #f39c12);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            min-height: 100vh;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .magic-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            top: 0;
+            left: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHearts 8s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .main-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 85vw;
+            max-height: 80vh;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+            animation: containerGlow 3s ease-in-out infinite alternate;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        @keyframes containerGlow {
+            from { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 107, 157, 0.3); }
+            to { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 35px rgba(255, 107, 157, 0.5); }
+        }
+
+        .sakshi-name {
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            background: linear-gradient(45deg, #fff, #ffd700, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            animation: namePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes namePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .miss-you-text {
+            font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+            margin: 1rem 0;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+            animation: textBeat 1.5s ease-in-out infinite;
+            padding: 0 0.5rem;
+        }
+
+        @keyframes textBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+
+        .love-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: clamp(12px, 3.5vw, 18px) clamp(25px, 7vw, 50px);
+            font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+            font-family: inherit;
+            font-weight: bold;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 1.5rem 0;
+            min-height: 55px;
+        }
+
+        .love-btn:hover, .love-btn:active {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 35px rgba(255, 20, 147, 0.6);
+        }
+
+        /* Pages */
+        .page { display: none; padding: 0.5rem 0; width: 100%; }
+        .page.active { display: flex; flex-direction: column; gap: 1rem; }
+
+        /* PAGE 2: COMPACT & PERFECT SIZE */
+        .page2-title {
+            font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+            margin-bottom: 0.8rem;
+            color: #ffd700;
+        }
+
+        .love-messages {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: clamp(1rem, 3vw, 1.8rem);
+            margin: 0.8rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: messageGlow 2s ease-in-out infinite alternate;
+            max-height: 25vh; /* SMALLER HEIGHT */
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        @keyframes messageGlow {
+            from { box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.2); }
+            to { box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.4); }
+        }
+
+        .emoji-rain {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin: 0.8rem 0;
+            animation: emojiDance 1.2s ease-in-out infinite;
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+
+        @keyframes emojiDance {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.1); }
+        }
+
+        /* Page 3: WhatsApp */
+        .whatsapp-section {
+            background: #25D366;
+            border-radius: 18px;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            margin: 0.8rem 0;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .whatsapp-btn {
+            background: #128C7E;
+            color: white;
+            border: none;
+            padding: clamp(10px, 2.5vw, 15px) clamp(18px, 5vw, 30px);
+            font-size: clamp(0.95rem, 2.8vw, 1.3rem);
+            font-weight: bold;
+            border-radius: 22px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(18, 140, 126, 0.4);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.8rem 0.3rem;
+            min-height: 45px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px rgba(18, 140, 126, 0.6);
+        }
+
+        .msg-preview {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin: 0.8rem 0;
+            font-size: clamp(0.9rem, 2.8vw, 1.1rem);
+            border-left: 4px solid #25D366;
+        }
+
+        /* Buttons - COMPACT & RESPONSIVE */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .back-btn, .next-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            padding: clamp(8px, 2.5vw, 12px) clamp(15px, 4vw, 25px);
+            border-radius: 22px;
+            cursor: pointer;
+            font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+            font-weight: bold;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 100px;
+            min-height: 45px;
+            max-width: 180px;
+        }
+
+        .back-btn:hover, .next-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mobile Perfect */
+        @media (max-width: 480px) {
+            body { padding: 0.3rem; }
+            .main-container { 
+                margin: 0.3rem; 
+                padding: 1.2rem 0.8rem;
+                max-height: 92vh;
+                gap: 0.8rem;
+            }
+            .love-messages { 
+                max-height: 22vh;
+                padding: 0.8rem;
+                font-size: 1rem;
+                margin: 0.5rem 0;
+            }
+            .btn-row { 
+                flex-direction: column;
+                gap: 0.6rem;
+                margin-top: 0.3rem;
+            }
+            .back-btn, .next-btn { 
+                width: 100%;
+                max-width: none;
+                padding: 12px 20px;
+            }
+        }
+
+        .love-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .love-messages::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        .love-messages::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.4);
+            border-radius: 8px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="magic-hearts" id="hearts"></div>
+
+    <div class="main-container">
+        <!-- PAGE 1: Welcome -->
+        <div class="page active" id="page1">
+            <h1 class="sakshi-name">Sakshi 💖</h1>
+            <p class="miss-you-text">I MISS YOU LOTE BABY! 😘🥰</p>
+            <button class="love-btn" onclick="goToPage2()">
+                💝 Meri Love 💝
+            </button>
+        </div>
+
+        <!-- PAGE 2: COMPACT LOVE MESSAGES -->
+        <div class="page" id="page2">
+            <h2 class="page2-title">Meri Sakshi ke liye... 💕</h2>
+            
+            <div class="emoji-rain">💖💕💗🌹😍🥰</div>
+
+            <div class="love-messages">
+                <div>Sakshi meri jaan! 💖</div>
+                <div style="margin-top: 0.8rem;">Tere bina adhura hu... 😔</div>
+                <div style="margin-top: 0.8rem; font-size: 1.2em; color: #ffd700;">
+                    I MISS YOU SO MUCH LOTEEE! 🥺💕
+                </div>
+                 <div> Tu meri duniya, meri khushi hai! 🌟</div>
+                <div style="margin-top: 0.8rem;">Love you forever! 😘💍</div>
+            </div>
+
+            <div class="emoji-rain">😍💖💕🥰💋</div>
+
+            <div class="btn-row">
+                <button class="back-btn" onclick="goToPage1()">← Wapas</button>
+                <button class="next-btn" onclick="goToPage3()">➡️ Reply</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: WhatsApp -->
+        <div class="page" id="page3">
+            <h2 class="page2-title">Miss me too? 🥰</h2>
+            
+            <div class="emoji-rain">💌📱💕😘</div>
+
+            <div class="whatsapp-section">
+                <div style="font-size: clamp(1.1rem, 3.5vw, 1.4rem);">Reply baby! 💕</div>
+                
+                <div class="msg-preview">
+                    "Hii! 😍 Main bhi miss kar rahi hu! Love you 💖"
+                </div>
+
+                <a href="https://wa.me/919466052975?text=I%20miss%20you%20too!%20😍%20Love%20you%20lote%20💖" 
+                   class="whatsapp-btn" target="_blank">
+                    💬 Reply Now
+                </a>
+            </div>
+
+            <div class="btn-row">
+                <button class="back-btn" onclick="goToPage2()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts');
+            const hearts = ['💖','💕','💗','💝','🌹','😍','🥰'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 700);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function goToPage1() { showPage('page1'); }
+        function goToPage2() { showPage('page2'); heartExplosion(); }
+        function goToPage3() { showPage('page3'); }
+
+        function heartExplosion() {
+            for(let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '55%';
+                    heart.style.fontSize = '30px';
+                    heart.style.animationDuration = '1.3s';
+                    document.getElementById('hearts').appendChild(heart);
+                    setTimeout(() => heart.remove(), 1300);
+                }, i * 50);
+            }
+        }
+
+        createFloatingHearts();
+    </script>
+</body>
+</html>
